@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /admin-keygen-private.html
+
+Sitemap: https://aansh9238-png.github.io/getsara.ai/sitemap.xml
