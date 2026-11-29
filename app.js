@@ -97,14 +97,20 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const name = document.getElementById("buyerName").value.trim();
     const utr = document.getElementById("utrNumber").value.trim();
+    const deviceCode = (document.getElementById("deviceCodeInput")?.value || "").trim().toUpperCase();
     const orderId = "SARA-" + Math.floor(100000 + Math.random() * 900000);
 
-    const msg =
+    let msg =
       `Hello! Maine *Sara AI (₹${SARA_SITE_CONFIG.amountInr})* ki payment kar di hai.\n\n` +
       `• Order ID: ${orderId}\n` +
       `• Name: ${name}\n` +
-      `• UTR / Transaction ID: ${utr}\n\n` +
-      `Main apna payment screenshot is message ke sath attach kar raha/rahi hoon. Please verify karke Telegram Group Link bhej dijiye.`;
+      `• UTR / Transaction ID: ${utr}\n`;
+
+    if (deviceCode) {
+      msg += `• Mera Device Code: ${deviceCode}\n`;
+    }
+
+    msg += `\nMain apna payment screenshot attach kar raha/rahi hoon. Please verify karke meri License Key bhej dijiye!`;
 
     const waUrl = `https://wa.me/${SARA_SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`;
     window.open(waUrl, "_blank", "noopener");
